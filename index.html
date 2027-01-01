@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#C46A4A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="2027大阪旅遊❤️" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23F7F1E8'/%3E%3Crect x='14' y='14' width='152' height='152' rx='30' fill='%23C46A4A'/%3E%3Ctext x='90' y='118' font-size='84' text-anchor='middle'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%222027%E5%A4%A7%E9%98%AA%E6%97%85%E9%81%8A%E2%9D%A4%EF%B8%8F%22%2C%22short_name%22%3A%222027%E5%A4%A7%E9%98%AA%E6%97%85%E9%81%8A%E2%9D%A4%EF%B8%8F%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F7F1E8%22%2C%22theme_color%22%3A%22%23C46A4A%22%7D" />
+  <title>2027大阪旅遊❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F7F1E8',
+            paperDark: '#ECE2D3',
+            akacha: '#C46A4A',
+            matcha: '#6E856B',
+            mustard: '#D8A956',
+            ink: '#3A2E28',
+            inkLight: '#6F5E55',
+            indigoJp: '#4A6572',
+            cream: '#FFFDF9'
+          },
+          fontFamily: {
+            cute: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 8px 24px rgba(74, 54, 40, 0.08)',
+            sticker: '0 3px 0 rgba(58, 46, 40, 0.14)',
+            polaroid: '0 10px 24px rgba(58, 46, 40, 0.12)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F4ECE1;
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(232, 184, 130, 0.24) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(169, 194, 206, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(181, 196, 174, 0.20) 0%, transparent 48%),
+        radial-gradient(rgba(255, 255, 255, 0.72) 1.4px, transparent 1.4px),
+        radial-gradient(rgba(160, 136, 114, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 22px 22px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 11px 13px;
+      color: #3A2E28;
+      font-family: "Noto Sans TC", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+    }
+    h1, h2, h3, .font-cute { font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif; }
+
+    .scroll-bar-cute {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(196, 106, 74, 0.45) rgba(58, 46, 40, 0.06);
+      cursor: grab;
+      padding-bottom: 6px;
+    }
+    .scroll-bar-cute:active { cursor: grabbing; }
+    .scroll-bar-cute::-webkit-scrollbar { height: 7px; }
+    .scroll-bar-cute::-webkit-scrollbar-track { background: rgba(58, 46, 40, 0.06); border-radius: 999px; }
+    .scroll-bar-cute::-webkit-scrollbar-thumb { background: rgba(196, 106, 74, 0.42); border-radius: 999px; }
+    .scroll-bar-cute::-webkit-scrollbar-thumb:hover { background: rgba(196, 106, 74, 0.72); }
+
+    .dashed-box { border: 2px dashed rgba(58, 46, 40, 0.22); }
+
+    .washi-tape { position: relative; }
+    .washi-tape::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 90px;
+      height: 20px;
+      background: rgba(216, 169, 86, 0.48);
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(58, 46, 40, 0.08);
+      z-index: 1;
+    }
+    .washi-tape-matcha::before { background: rgba(110, 133, 107, 0.38); transform: translateX(-50%) rotate(1.5deg); }
+    .washi-tape-akacha::before { background: rgba(196, 106, 74, 0.35); transform: translateX(-50%) rotate(-1deg); }
+
+    .btn-cute { transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .btn-cute:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(58, 46, 40, 0.14); }
+
+    .polaroid {
+      background: #FFFDF9;
+      padding: 10px 10px 16px 10px;
+      border-radius: 18px;
+      border: 1.5px solid #E7DDD0;
+      box-shadow: 0 10px 24px rgba(58, 46, 40, 0.1);
+    }
+
+    .route-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: linear-gradient(135deg, rgba(74, 101, 114, 0.12), rgba(110, 133, 107, 0.14));
+      color: #354C57;
+      border: 1px solid rgba(74, 101, 114, 0.22);
+    }
+
+    .tab-panel { animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    [contenteditable="true"]:hover { outline: 1px dashed rgba(196, 106, 74, 0.5); border-radius: 8px; }
+    [contenteditable="true"]:focus { outline: 2px solid #C46A4A; background: #fff; border-radius: 8px; }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <header class="sticky top-0 z-40 bg-[#F7F1E8]/92 backdrop-blur-md border-b border-ink/10 shadow-sm" style="padding-top: env(safe-area-inset-top);">
+    <div class="max-w-4xl mx-auto px-4 pt-3 pb-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="appIconDisplay" contenteditable="true" title="點此可改圖示" class="w-10 h-10 rounded-2xl bg-akacha text-white flex items-center justify-center shadow-sticker shrink-0 text-xl">
+            ❤️
+          </div>
+          <div class="min-w-0">
+            <h1 id="appTitleDisplay" contenteditable="true" title="點此直接修改標題" class="font-cute font-black text-lg sm:text-xl leading-tight text-ink truncate">
+              2027大阪旅遊❤️
+            </h1>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span id="appSubtitleDisplay" contenteditable="true" title="點此直接修改副標" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-mustard/25 text-ink border border-mustard/45">
+                1/13–1/20・冬日暖爐慢旅
+              </span>
+              <span id="saveStatusText" class="text-[11px] text-matcha font-medium flex items-center gap-1">
+                <i class="fa-solid fa-circle-check"></i> 已儲存在本機
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="openNavManageBtn" class="btn-cute px-2.5 py-2 rounded-2xl bg-cream text-ink border border-ink/15 text-xs font-bold shadow-sticker flex items-center gap-1">
+            <i class="fa-solid fa-sliders"></i>
+            <span class="hidden sm:inline">管理列表</span>
+          </button>
+          <button id="openCustomFeatureBtn" class="btn-cute px-3 py-2 rounded-2xl bg-matcha text-white border border-ink/15 text-xs font-bold shadow-sticker flex items-center gap-1">
+            <i class="fa-solid fa-plus"></i>
+            <span>自訂功能</span>
+          </button>
+          <button id="openSyncModalBtn" class="btn-cute px-3 py-2 rounded-2xl bg-indigoJp text-white border border-ink/15 text-xs font-bold shadow-sticker flex items-center gap-1.5">
+            <i class="fa-solid fa-right-left"></i>
+            <span class="hidden sm:inline">同步／共編</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="navTabsBar" class="flex gap-2 overflow-x-auto scroll-bar-cute mt-3 select-none" aria-label="分頁導覽"></nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-5 space-y-5">
+
+    <!-- 航班住宿 -->
+    <section id="tab-flight" class="tab-panel space-y-5">
+      <div class="washi-tape bg-cream/95 rounded-3xl p-5 border border-ink/10 shadow-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="font-cute font-black text-lg text-ink flex items-center gap-2">
+            <span>✈️</span> 來回航班資訊（點文字即可修改）
+          </h2>
+          <span id="flightBadge" contenteditable="true" class="text-xs font-bold px-2.5 py-1 rounded-full bg-paperDark text-inkLight">TPE ↔ KIX・2成人</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="rounded-2xl bg-paper p-4 border border-dashed border-akacha/45">
+            <div id="flOutDate" contenteditable="true" class="text-xs font-bold text-akacha mb-1">去程 1/13</div>
+            <div class="flex items-center justify-between">
+              <div>
+                <div id="flOutDepTime" contenteditable="true" class="font-cute font-black text-2xl">07:00</div>
+                <div id="flOutDepPort" contenteditable="true" class="text-xs text-inkLight">TPE</div>
+              </div>
+              <i class="fa-solid fa-plane text-akacha"></i>
+              <div class="text-right">
+                <div id="flOutArrTime" contenteditable="true" class="font-cute font-black text-2xl">10:25</div>
+                <div id="flOutArrPort" contenteditable="true" class="text-xs text-inkLight">KIX</div>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-paper p-4 border border-dashed border-matcha/50">
+            <div id="flRetDate" contenteditable="true" class="text-xs font-bold text-matcha mb-1">回程 1/20</div>
+            <div class="flex items-center justify-between">
+              <div>
+                <div id="flRetDepTime" contenteditable="true" class="font-cute font-black text-2xl">18:55</div>
+                <div id="flRetDepPort" contenteditable="true" class="text-xs text-inkLight">KIX</div>
+              </div>
+              <i class="fa-solid fa-plane fa-flip-horizontal text-matcha"></i>
+              <div class="text-right">
+                <div id="flRetArrTime" contenteditable="true" class="font-cute font-black text-2xl">21:30</div>
+                <div id="flRetArrPort" contenteditable="true" class="text-xs text-inkLight">TPE</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="washi-tape washi-tape-matcha bg-cream/95 rounded-3xl p-5 border border-ink/10 shadow-card">
+        <h2 class="font-cute font-black text-lg text-ink mb-2">🏡 <span id="hotelName" contenteditable="true">住宿：FDS ZEAL（櫻川）</span></h2>
+        <p id="hotelAddr" contenteditable="true" class="text-sm text-ink/90">2 Chome-9-23 Sakuragawa, Naniwa Ward, Osaka, 556-0022 日本</p>
+        <p class="text-xs text-inkLight mt-1.5">🚇 最近車站：千日前線／阪神難波線「櫻川站」步行約 3–5 分鐘，回民宿前可順路逛超商買熱飲。</p>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button onclick="copyText(appData.hotel.addr, '已複製住宿地址！')" class="btn-cute px-3 py-1.5 rounded-xl bg-white border border-ink/15 text-xs font-bold">複製地址</button>
+          <a id="hotelMapLink" href="https://www.google.com/maps/search/?api=1&query=2+Chome-9-23+Sakuragawa,+Naniwa+Ward,+Osaka,+556-0022+Japan" target="_blank" rel="noopener" class="btn-cute px-3 py-1.5 rounded-xl bg-indigoJp text-white text-xs font-bold">開 Google 地圖</a>
+        </div>
+      </div>
+
+      <div class="bg-cream/95 rounded-3xl p-5 border border-ink/10 shadow-card">
+        <h3 class="font-cute font-bold text-base text-ink mb-2">📝 共用備忘錄（自動儲存）</h3>
+        <textarea id="flightNotesInput" rows="3" class="w-full rounded-2xl bg-paper border border-ink/15 p-3 text-sm text-ink"></textarea>
+      </div>
+    </section>
+
+    <!-- 行程＆穿搭 -->
+    <section id="tab-itinerary" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-3 border border-ink/10 shadow-card">
+        <div id="dateTimeline" class="flex gap-2 overflow-x-auto scroll-bar-cute select-none"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div>
+          <h2 id="currentDayTitle" class="font-cute font-black text-lg text-ink">Day 1（1/13）</h2>
+          <div id="currentDaySubtitle" contenteditable="true" title="點此修改當日主題" class="text-xs font-bold text-akacha mt-0.5"></div>
+        </div>
+        <button id="openAddItineraryBtn" class="btn-cute px-4 py-2 rounded-2xl bg-akacha text-white font-cute font-bold text-sm shadow-sticker">
+          <i class="fa-solid fa-plus mr-1"></i>新增行程
+        </button>
+      </div>
+
+      <div class="washi-tape washi-tape-matcha bg-cream/95 rounded-3xl p-4 border border-ink/10 shadow-card space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-cute font-black text-base text-ink">🧥 當日天氣＆暖氣溫差穿衣建議</h3>
+          <button id="applyOsakaJanWeatherBtn" type="button" class="btn-cute px-2.5 py-1 rounded-xl bg-mustard/25 text-ink border border-mustard/45 text-xs font-bold">
+            套用 1 月大阪預設
+          </button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+          <div>
+            <label class="block font-bold text-inkLight mb-1">最高溫 (°C)</label>
+            <input id="weatherHigh" type="number" class="w-full rounded-xl bg-paper border border-ink/15 px-2.5 py-1.5 font-bold" />
+          </div>
+          <div>
+            <label class="block font-bold text-inkLight mb-1">最低溫 (°C)</label>
+            <input id="weatherLow" type="number" class="w-full rounded-xl bg-paper border border-ink/15 px-2.5 py-1.5 font-bold" />
+          </div>
+          <div>
+            <label class="block font-bold text-inkLight mb-1">天氣狀況</label>
+            <select id="weatherCondition" class="w-full rounded-xl bg-paper border border-ink/15 px-2 py-1.5 font-bold">
+              <option value="sunny">☀️ 晴朗</option>
+              <option value="cloudy">⛅ 多雲</option>
+              <option value="windy">🌬️ 強風／山區</option>
+              <option value="rain">🌧️ 下雨</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-inkLight mb-1">怕冷程度</label>
+            <select id="weatherColdPref" class="w-full rounded-xl bg-paper border border-ink/15 px-2 py-1.5 font-bold">
+              <option value="normal">適中</option>
+              <option value="sensitive">很怕冷</option>
+              <option value="hot">易流汗</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-inkLight mb-1">行程型態</label>
+            <select id="weatherTripType" class="w-full rounded-xl bg-paper border border-ink/15 px-2 py-1.5 font-bold">
+              <option value="mixed">室內外各半</option>
+              <option value="outdoor">戶外久走／寺社</option>
+              <option value="mall">百貨／地下街為主</option>
+            </select>
+          </div>
+        </div>
+        <div id="outfitAdviceBox" class="rounded-2xl bg-paper p-3.5 border border-ink/10 space-y-1.5 text-xs leading-relaxed"></div>
+      </div>
+
+      <div id="itineraryList" class="space-y-3.5"></div>
+    </section>
+
+    <!-- 步數記錄 -->
+    <section id="tab-steps" class="tab-panel hidden space-y-5">
+      <div class="washi-tape bg-cream/95 rounded-3xl p-5 border border-ink/10 shadow-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-cute font-black text-lg text-ink">🦶 每日步數記錄器（1/13–1/20）</h2>
+            <p class="text-xs text-inkLight">記錄每天走多少步，掌握體力與鞋款舒適度</p>
+          </div>
+          <div class="flex items-center gap-2 bg-paper px-3 py-1.5 rounded-2xl border border-ink/15 text-xs font-bold">
+            <span>日目標</span>
+            <input id="stepGoalInput" type="number" step="500" min="1000" class="w-20 bg-white rounded-lg border border-ink/20 px-2 py-1 text-center" />
+            <span>步</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-2xl bg-akacha text-white p-3.5">
+            <div class="text-[11px] opacity-90">8 日總步數</div>
+            <div id="stepsTotal" class="font-cute font-black text-xl mt-0.5">0</div>
+          </div>
+          <div class="rounded-2xl bg-paper p-3.5 border border-ink/10">
+            <div class="text-[11px] text-inkLight">日均步數</div>
+            <div id="stepsAvg" class="font-cute font-black text-xl text-indigoJp mt-0.5">0</div>
+          </div>
+          <div class="rounded-2xl bg-paper p-3.5 border border-ink/10">
+            <div class="text-[11px] text-inkLight">估算距離</div>
+            <div id="stepsKm" class="font-cute font-black text-xl text-matcha mt-0.5">0 km</div>
+          </div>
+        </div>
+        <div id="stepsList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- 日本新制退稅 -->
+    <section id="tab-taxfree" class="tab-panel hidden space-y-5">
+      <div class="washi-tape washi-tape-akacha bg-cream/95 rounded-3xl p-5 border border-ink/10 shadow-card space-y-3">
+        <h2 class="font-cute font-black text-lg text-ink">🧾 日本新制退稅步驟詳解（可自由編輯）</h2>
+        <textarea id="taxNotesInput" rows="7" class="w-full rounded-2xl bg-paper border border-ink/15 p-3.5 text-sm leading-relaxed text-ink"></textarea>
+      </div>
+      <div class="bg-cream/95 rounded-3xl p-5 border border-ink/10 shadow-card space-y-3">
+        <h3 class="font-cute font-black text-base text-ink">🧮 退稅試算器</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-sm">
+          <div>
+            <label class="block text-xs font-bold text-inkLight mb-1">含稅金額 (JPY)</label>
+            <input id="taxInputJpy" type="number" min="0" value="11000" class="w-full rounded-xl bg-paper border border-ink/15 px-3 py-2 font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-inkLight mb-1">稅率 (%)</label>
+            <input id="taxRateInput" type="number" min="1" max="30" value="10" class="w-full rounded-xl bg-paper border border-ink/15 px-3 py-2 font-bold" />
+          </div>
+          <div class="rounded-2xl bg-paper p-3 border border-ink/10">
+            <div class="text-xs text-inkLight">未稅金額參考</div>
+            <div id="taxBaseJpy" class="font-cute font-black text-lg text-indigoJp">¥ 10,000</div>
+          </div>
+          <div class="rounded-2xl bg-paper p-3 border border-ink/10">
+            <div class="text-xs text-inkLight">約可退稅</div>
+            <div id="taxRefundJpy" class="font-cute font-black text-lg text-matcha">¥ 1,000</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 行李清單 -->
+    <section id="tab-packing" class="tab-panel hidden space-y-5">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-ink/10 shadow-card">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-cute font-black text-lg text-ink">🧳 詳細版行李準備清單</h2>
+          <span id="packingPercent" class="font-cute font-black text-lg text-matcha">0%</span>
+        </div>
+        <div class="w-full h-3.5 bg-paperDark rounded-full overflow-hidden border border-ink/10">
+          <div id="packingProgressBar" class="h-full bg-matcha rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div id="packingCountText" class="text-xs text-inkLight mt-2">已勾選 0 / 0 項</div>
+      </div>
+      <div class="bg-cream/95 rounded-3xl p-4 border border-ink/10 shadow-card space-y-3">
+        <form id="packingForm" class="flex flex-col sm:flex-row gap-2.5">
+          <input id="packCategory" type="text" list="packCatList" placeholder="分類（可自訂）" value="證件/現金" class="rounded-xl bg-paper border border-ink/15 px-3 py-2 text-sm font-bold sm:w-44" />
+          <datalist id="packCatList">
+            <option value="證件/現金"></option><option value="保暖＆暖氣穿搭"></option><option value="3C充電"></option>
+            <option value="盥洗保養"></option><option value="常備藥品"></option><option value="行李/購物收納"></option>
+          </datalist>
+          <input id="packItemInput" type="text" required placeholder="新增行李項目..." class="flex-1 rounded-xl bg-paper border border-ink/15 px-3 py-2 text-sm" />
+          <button type="submit" class="btn-cute px-5 py-2 rounded-xl bg-matcha text-white font-cute font-bold text-sm">新增</button>
+        </form>
+        <div id="packingList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- 美食必吃 -->
+    <section id="tab-food" class="tab-panel hidden space-y-4">
+      <div class="washi-tape bg-cream/95 rounded-3xl p-5 border border-ink/10 shadow-card flex items-center justify-between gap-3">
+        <div>
+          <h2 class="font-cute font-black text-lg text-ink">🍜 美食必吃清單</h2>
+          <p id="foodProgressText" class="text-xs text-inkLight">已吃 0 / 0 家</p>
+        </div>
+        <button id="openAddFoodBtn" class="btn-cute px-4 py-2 rounded-2xl bg-akacha text-white font-cute font-bold text-sm">新增必吃</button>
+      </div>
+      <div id="foodList" class="space-y-3"></div>
+    </section>
+
+    <!-- 記帳共編 -->
+    <section id="tab-expense" class="tab-panel hidden space-y-5">
+      <div class="washi-tape washi-tape-akacha bg-cream/95 rounded-3xl p-5 border border-ink/10 shadow-card">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-cute font-black text-lg text-ink">💰 記帳共編</h2>
+          <div class="flex items-center gap-1.5 text-xs font-bold">
+            <span>匯率 1 JPY =</span>
+            <input id="rateInput" type="number" step="0.001" class="w-20 rounded-lg bg-paper border border-ink/15 px-2 py-1 text-center" />
+            <span>TWD</span>
+          </div>
+        </div>
+        <form id="expenseForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          <select id="expDate" class="rounded-xl bg-paper border border-ink/15 px-3 py-2 text-sm">
+            <option value="1/13">1/13</option><option value="1/14">1/14</option><option value="1/15">1/15</option><option value="1/16">1/16</option>
+            <option value="1/17">1/17</option><option value="1/18">1/18</option><option value="1/19">1/19</option><option value="1/20">1/20</option>
+          </select>
+          <input id="expItem" type="text" required placeholder="項目名稱" class="sm:col-span-2 rounded-xl bg-paper border border-ink/15 px-3 py-2 text-sm" />
+          <div class="flex gap-1.5">
+            <input id="expAmount" type="number" required placeholder="金額" class="w-full rounded-xl bg-paper border border-ink/15 px-3 py-2 text-sm" />
+            <select id="expCurrency" class="rounded-xl bg-paper border border-ink/15 px-2 py-2 text-sm font-bold">
+              <option value="JPY">¥</option><option value="TWD">NT$</option>
+            </select>
+          </div>
+          <button type="submit" class="sm:col-span-4 btn-cute py-2.5 rounded-2xl bg-akacha text-white font-cute font-bold text-sm">加入記帳</button>
+        </form>
+        <div id="expenseTotals" class="mt-3 text-sm font-bold text-indigoJp"></div>
+        <div id="expenseList" class="mt-3 space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- 打卡牆 -->
+    <section id="tab-checkin" class="tab-panel hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-cute font-black text-lg text-ink">📸 拍立得打卡牆</h2>
+        <button id="openAddCheckinBtn" class="btn-cute px-4 py-2 rounded-2xl bg-akacha text-white font-cute font-bold text-sm">新增打卡點</button>
+      </div>
+      <div id="checkinGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <div id="customPanelsContainer"></div>
+  </main>
+
+  <!-- 管理上方功能列表彈窗 -->
+  <div id="navManageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-lg p-5 border border-ink/20 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-cute font-black text-lg text-ink">管理上方功能列表（改名／顯示／刪除）</h3>
+        <button onclick="closeModal('navManageModal')" class="w-8 h-8 rounded-full bg-white border border-ink/15"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-xs text-inkLight">直接修改任何分頁的<b>圖示與名稱</b>，或取消勾選隱藏（至少保留 1 個）。</p>
+      <div id="navManageList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+      <div class="flex gap-2 pt-1">
+        <button id="restoreAllNavBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-white border border-ink/15 text-xs font-bold">全部還原＆重設預設名稱</button>
+        <button type="button" onclick="closeModal('navManageModal')" class="flex-1 btn-cute py-2.5 rounded-2xl bg-akacha text-white font-cute font-bold text-sm">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 自訂功能彈窗 -->
+  <div id="customFeatureModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-md p-5 border border-ink/20 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-cute font-black text-lg text-ink">新增自訂功能列表</h3>
+        <button onclick="closeModal('customFeatureModal')" class="w-8 h-8 rounded-full bg-white border border-ink/15"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="customFeatureForm" class="space-y-3">
+        <div class="grid grid-cols-3 gap-2">
+          <input id="cfIcon" type="text" value="🍵" maxlength="4" class="rounded-xl bg-white border border-ink/15 px-3 py-2 text-center text-lg" />
+          <input id="cfTitle" type="text" required placeholder="功能名稱（例：暖爐點心）" class="col-span-2 rounded-xl bg-white border border-ink/15 px-3 py-2 text-sm" />
+        </div>
+        <textarea id="cfDesc" rows="3" placeholder="說明或備忘內容..." class="w-full rounded-xl bg-white border border-ink/15 px-3 py-2 text-sm"></textarea>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal('customFeatureModal')" class="flex-1 py-2.5 rounded-2xl bg-white border border-ink/15 text-sm font-bold">取消</button>
+          <button type="submit" class="flex-1 btn-cute py-2.5 rounded-2xl bg-matcha text-white font-cute font-bold text-sm">建立</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 同步彈窗 -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-md p-5 border border-ink/20 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-cute font-black text-lg text-ink">同步／共編</h3>
+        <button onclick="closeModal('syncModal')" class="w-8 h-8 rounded-full bg-white border border-ink/15"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <button id="generateSyncCodeBtn" class="btn-cute w-full py-2.5 rounded-xl bg-indigoJp text-white font-bold text-sm">產生同步碼（複製）</button>
+      <textarea id="syncCodeInput" rows="3" placeholder="貼上旅伴同步碼..." class="w-full rounded-xl bg-white border border-ink/15 p-2.5 text-xs font-mono"></textarea>
+      <button id="importSyncCodeBtn" class="btn-cute w-full py-2.5 rounded-xl bg-matcha text-white font-bold text-sm">匯入同步碼</button>
+      <button id="resetDefaultBtn" class="btn-cute w-full py-2 rounded-xl bg-akacha/10 text-akacha text-xs font-bold">重設所有資料為預設值</button>
+    </div>
+  </div>
+
+  <!-- 詳細行程彈窗 -->
+  <div id="itineraryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-md p-5 border border-ink/20 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="itineraryModalTitle" class="font-cute font-black text-lg text-ink">新增／編輯行程</h3>
+        <button onclick="closeModal('itineraryModal')" class="w-8 h-8 rounded-full bg-white border border-ink/15"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="itineraryForm" class="space-y-2.5">
+        <input type="hidden" id="itEditId" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="itDate" class="rounded-xl bg-white border border-ink/15 px-3 py-2 text-sm">
+            <option value="1/13">1/13</option><option value="1/14">1/14</option><option value="1/15">1/15</option><option value="1/16">1/16</option>
+            <option value="1/17">1/17</option><option value="1/18">1/18</option><option value="1/19">1/19</option><option value="1/20">1/20</option>
+          </select>
+          <input id="itTime" type="text" required placeholder="13:30–16:00" class="rounded-xl bg-white border border-ink/15 px-3 py-2 text-sm" />
+        </div>
+        <input id="itTransport" type="text" required placeholder="交通方式（例：南海電鐵 Rapi:t）" class="w-full rounded-xl bg-white border border-ink/15 px-3 py-2 text-sm" />
+        <input id="itRoute" type="text" placeholder="路線＆上下車站（例：空港線｜關西機場 → 南海難波站）" class="w-full rounded-xl bg-white border border-ink/15 px-3 py-2 text-sm" />
+        <input id="itTitle" type="text" required placeholder="景點／活動標題" class="w-full rounded-xl bg-white border border-ink/15 px-3 py-2 text-sm" />
+        <textarea id="itNote" rows="2" placeholder="停留亮點、轉乘提醒或暖飲推薦..." class="w-full rounded-xl bg-white border border-ink/15 px-3 py-2 text-sm"></textarea>
+        <button type="submit" class="btn-cute w-full py-2.5 rounded-2xl bg-akacha text-white font-cute font-bold text-sm">儲存行程</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 美食彈窗 -->
+  <div id="foodModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-md p-5 border border-ink/20 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="foodModalTitle" class="font-cute font-black text-lg text-ink">新增美食必吃</h3>
+        <button onclick="closeModal('foodModal')" class="w-8 h-8 rounded-full bg-white border border-ink/15"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="foodForm" class="space-y-3">
+        <input type="hidden" id="foodEditId" />
+        <input id="foodName" type="text" required placeholder="店名" class="w-full rounded-xl bg-white border border-ink/15 px-3 py-2 text-sm" />
+        <div class="grid grid-cols-2 gap-2">
+          <select id="foodDate" class="rounded-xl bg-white border border-ink/15 px-3 py-2 text-sm">
+            <option value="1/13">1/13</option><option value="1/14">1/14</option><option value="1/15">1/15</option><option value="1/16">1/16</option>
+            <option value="1/17">1/17</option><option value="1/18">1/18</option><option value="1/19">1/19</option><option value="1/20">1/20</option>
+          </select>
+          <input id="foodArea" type="text" placeholder="區域" class="rounded-xl bg-white border border-ink/15 px-3 py-2 text-sm" />
+        </div>
+        <textarea id="foodNote" rows="2" placeholder="必點品項..." class="w-full rounded-xl bg-white border border-ink/15 px-3 py-2 text-sm"></textarea>
+        <button type="submit" class="btn-cute w-full py-2.5 rounded-2xl bg-akacha text-white font-cute font-bold text-sm">儲存美食</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 打卡彈窗 -->
+  <div id="checkinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-md p-5 border border-ink/20 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-cute font-black text-lg text-ink">新增打卡點</h3>
+        <button onclick="closeModal('checkinModal')" class="w-8 h-8 rounded-full bg-white border border-ink/15"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="checkinForm" class="space-y-3">
+        <input id="ckPhotoInput" type="file" accept="image/*" class="w-full text-xs" />
+        <input id="ckTitle" type="text" required placeholder="景點名稱" class="w-full rounded-xl bg-white border border-ink/15 px-3 py-2 text-sm" />
+        <input id="ckNote" type="text" placeholder="備註" class="w-full rounded-xl bg-white border border-ink/15 px-3 py-2 text-sm" />
+        <button type="submit" class="btn-cute w-full py-2.5 rounded-2xl bg-akacha text-white font-cute font-bold text-sm">張貼</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap"></div>
+
+  <script>
+    const STORAGE_KEY = "osaka_2027_handbook_cozy_v3";
+    const DATES = ["1/13", "1/14", "1/15", "1/16", "1/17", "1/18", "1/19", "1/20"];
+    const BUILTIN_TABS = [
+      { id: "flight", icon: "✈️", label: "航班住宿" },
+      { id: "itinerary", icon: "🗓️", label: "行程＆穿搭" },
+      { id: "steps", icon: "🦶", label: "步數記錄" },
+      { id: "taxfree", icon: "🧾", label: "新制退稅" },
+      { id: "packing", icon: "🧳", label: "行李清單" },
+      { id: "food", icon: "🍜", label: "美食必吃" },
+      { id: "expense", icon: "💰", label: "記帳共編" },
+      { id: "checkin", icon: "📸", label: "打卡牆" }
+    ];
+    const DAY_META = {
+      "1/13": { dayNum: "Day 1", week: "三", title: "抵達放行李＋心齋橋／道頓堀冬夜暖身", weather: { high: 10, low: 3, condition: "cloudy", coldPref: "normal", tripType: "mixed" } },
+      "1/14": { dayNum: "Day 2", week: "四", title: "京都冬日寺社慢走（早出門避人潮）", weather: { high: 9, low: 1, condition: "sunny", coldPref: "normal", tripType: "outdoor" } },
+      "1/15": { dayNum: "Day 3", week: "五", title: "大阪城護城河散步 → 下午百貨暖氣逛街", weather: { high: 10, low: 3, condition: "cloudy", coldPref: "normal", tripType: "mixed" } },
+      "1/16": { dayNum: "Day 4", week: "六", title: "奈良小鹿散步 → 難波晚開商場", weather: { high: 9, low: 2, condition: "sunny", coldPref: "normal", tripType: "outdoor" } },
+      "1/17": { dayNum: "Day 5", week: "日", title: "黑門市場熱湯暖胃 → 八阪神社 → 電電街", weather: { high: 10, low: 3, condition: "cloudy", coldPref: "normal", tripType: "mixed" } },
+      "1/18": { dayNum: "Day 6", week: "一", title: "通天閣／新世界 → 心齋橋採買", weather: { high: 10, low: 4, condition: "sunny", coldPref: "normal", tripType: "mall" } },
+      "1/19": { dayNum: "Day 7", week: "二", title: "勝尾寺達摩祈願 → 梅田百貨群＆夜景", weather: { high: 7, low: 0, condition: "windy", coldPref: "normal", tripType: "outdoor" } },
+      "1/20": { dayNum: "Day 8", week: "三", title: "退房寄行李 → 難波最後補貨 → 返台", weather: { high: 10, low: 3, condition: "cloudy", coldPref: "normal", tripType: "mixed" } }
+    };
+
+    function uid() { return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7); }
+    function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    function getDefaultData() {
+      const weatherByDate = {}, stepsByDate = {}, dayTitles = {};
+      DATES.forEach(d => {
+        weatherByDate[d] = { ...DAY_META[d].weather };
+        stepsByDate[d] = 0;
+        dayTitles[d] = DAY_META[d].title;
+      });
+      return {
+        appMeta: { icon: "❤️", title: "2027大阪旅遊❤️", subtitle: "1/13–1/20・冬日暖爐慢旅" },
+        flight: {
+          badge: "TPE ↔ KIX・2成人",
+          outDate: "去程 1/13", outDepTime: "07:00", outDepPort: "TPE", outArrTime: "10:25", outArrPort: "KIX",
+          retDate: "回程 1/20", retDepTime: "18:55", retDepPort: "KIX", retArrTime: "21:30", retArrPort: "TPE"
+        },
+        hotel: { name: "住宿：FDS ZEAL（櫻川）", addr: "2 Chome-9-23 Sakuragawa, Naniwa Ward, Osaka, 556-0022 日本" },
+        tabOverrides: {},
+        hiddenTabs: [],
+        dayTitles,
+        taxNotes: "1. 購物結帳（先付含稅價）：在同一店家／百貨符合門檻時，先以含稅價格結帳，確認店家已登錄至退稅系統。\n2. 保留商品與包裝完整：消耗品／免稅商品勿在離境前拆封使用，留存收據或退稅憑證。\n3. 機場先查驗再託運：抵達關西機場（KIX）後，先至海關退稅查驗櫃檯／機台完成查驗，再託運行李。\n4. 完成退稅入帳／領款：依申報方式完成退稅程序並保留核銷紀錄至款項入帳。\n\n※ 實際櫃檯動線與手續費請以各百貨／機場現場公告為準。",
+        exchangeRate: 0.204,
+        stepGoal: 12000,
+        stepsByDate,
+        weatherByDate,
+        flightNotes: "・護照＋出境核准通知單\n・退稅單據與商品留存至離境查驗",
+        customFeatures: [
+          { id: uid(), icon: "🍵", title: "暖爐點心", desc: "超商熱飲、烤布丁與冬日甜點清單", items: [{ id: uid(), text: "超商熱焙茶／玉米濃湯", done: false }] }
+        ],
+        packing: [
+          { id: uid(), category: "證件/現金", name: "護照（效期6個月以上）", checked: false },
+          { id: uid(), category: "證件/現金", name: "日圓現鈔＋¥100 硬幣", checked: false },
+          { id: uid(), category: "保暖＆暖氣穿搭", name: "防風羽絨外套（好穿脫）", checked: false },
+          { id: uid(), category: "保暖＆暖氣穿搭", name: "發熱衣／薄內搭（應付室內暖氣）", checked: false },
+          { id: uid(), category: "保暖＆暖氣穿搭", name: "圍巾、毛帽、手套", checked: false },
+          { id: uid(), category: "3C充電", name: "行動電源＋充電線", checked: false },
+          { id: uid(), category: "盥洗保養", name: "保濕乳液／護唇膏（日本乾燥）", checked: false },
+          { id: uid(), category: "常備藥品", name: "感冒藥／腸胃藥／OK繃", checked: false },
+          { id: uid(), category: "行李/購物收納", name: "壓縮袋／折疊購物袋", checked: false }
+        ],
+        itineraries: [
+          { id: uid(), date: "1/13", time: "11:30–12:40", transport: "南海電鐵 Rapi:t", route: "空港線｜關西機場站 → 南海難波站（轉千日前線至櫻川站）", title: "入境放行李＋櫻川 FDS ZEAL Check-in", note: "先寄放行李，喘口氣再出門" },
+          { id: uid(), date: "1/13", time: "15:00–21:00", transport: "步行／Osaka Metro", route: "御堂筋線｜難波站（14號出口）步行至心齋橋筋", title: "心齋橋筋＆道頓堀冬夜散步", note: "買杯熱飲逛商店街，感受第一晚氣氛" },
+          { id: uid(), date: "1/14", time: "09:00–12:30", transport: "阪急／JR＋市巴士", route: "京都線｜大阪梅田站 → 烏丸站 → 轉市巴士至金閣寺道", title: "金閣寺冬雪光影漫步", note: "建議早去避開人潮，拍金色倒影" },
+          { id: uid(), date: "1/14", time: "14:00–18:00", transport: "京阪電車", route: "本線｜祇園四條站 → 清水五條站步行上坡", title: "清水寺＆二年坂／三年坂茶屋休息", note: "冷了就進和菓子店喝熱抹茶" },
+          { id: uid(), date: "1/15", time: "09:40–13:30", transport: "Osaka Metro", route: "中央線｜本町站 → 谷町四丁目站（1-B出口）", title: "大阪城公園＋天守閣", note: "護城河風大，記得戴圍巾與手套" },
+          { id: uid(), date: "1/15", time: "14:30–20:00", transport: "Osaka Metro", route: "長堀鶴見綠地線｜森之宮／谷町四丁目 → 心齋橋站", title: "大丸百貨＆心齋橋暖氣逛街", note: "下午轉室內行程最舒服" },
+          { id: uid(), date: "1/16", time: "08:30–16:00", transport: "近鐵電車", route: "奈良線｜大阪難波站 → 近鐵奈良站（急行約45分）", title: "奈良公園＆東大寺慢走", note: "備好零錢買鹿仙貝，注意腳下坡道" },
+          { id: uid(), date: "1/16", time: "17:30–21:00", transport: "近鐵電車", route: "奈良線｜近鐵奈良站 → 大阪難波站", title: "難波 Parks 晚餐＆晚開商場", note: "回櫻川前順路逛超市補貨" },
+          { id: uid(), date: "1/17", time: "09:30–12:30", transport: "Osaka Metro", route: "千日前線｜櫻川站 → 日本橋站（10號出口）", title: "黑門市場熱湯早餐", note: "海鮮串、關東煮、豆乳暖胃" },
+          { id: uid(), date: "1/17", time: "13:30–20:00", transport: "步行／堺筋線", route: "日本橋站 → 惠美須町站（電電街）", title: "難波八阪神社＆日本橋電電街", note: "獅頭打卡後慢慢逛模型／3C" },
+          { id: uid(), date: "1/18", time: "10:00–14:30", transport: "Osaka Metro", route: "堺筋線｜長堀橋站 → 惠美須町站", title: "通天閣＆新世界復古街區", note: "炸串配熱茶，體驗懷舊大阪" },
+          { id: uid(), date: "1/18", time: "15:30–21:00", transport: "Osaka Metro", route: "御堂筋線｜動物園前站 → 心齋橋／難波站", title: "心齋橋集中採買＆免稅打包", note: "把要退稅的清單一次買齊" },
+          { id: uid(), date: "1/19", time: "08:30–14:00", transport: "北大阪急行＋阪急巴士", route: "御堂筋線延伸｜千里中央站 → 轉 29 號巴士至勝尾寺", title: "勝尾寺達摩祈願之旅", note: "山區氣溫較低，務必穿最防風外套" },
+          { id: uid(), date: "1/19", time: "15:30–21:30", transport: "Osaka Metro", route: "御堂筋線｜千里中央站 → 梅田站", title: "梅田百貨群＆冬夜燈飾／夜景", note: "可麗露堂 CANELÉ 順路帶回民宿" },
+          { id: uid(), date: "1/20", time: "10:00–15:30", transport: "千日前線／南海電鐵", route: "櫻川站 → 難波站（寄行李／最後逛街）→ 南海難波站搭空港線至關西機場", title: "退房寄行李 → 難波補貨 → 前往 KIX 搭 18:55 返台", note: "預留退稅查驗與排隊時間" }
+        ],
+        foods: [
+          { id: uid(), name: "可麗露堂 CANELÉ", date: "1/19", area: "梅田", note: "外脆內軟必買甜點", eaten: false }
+        ],
+        expenses: [
+          { id: uid(), date: "1/13", item: "南海 Rapi:t 車票", amount: 1450, currency: "JPY" }
+        ],
+        checkins: [
+          { id: uid(), title: "道頓堀固力果跑跑人", note: "1/13 冬夜打卡", photo: "", checkedIn: false }
+        ]
+      };
+    }
+
+    let appData = loadData();
+    let uiState = { selectedDate: "1/13", activeTab: "flight", tempPhoto: "" };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw), d = getDefaultData();
+          return {
+            ...d, ...p,
+            appMeta: { ...d.appMeta, ...(p.appMeta || {}) },
+            flight: { ...d.flight, ...(p.flight || {}) },
+            hotel: { ...d.hotel, ...(p.hotel || {}) },
+            tabOverrides: p.tabOverrides || {},
+            hiddenTabs: Array.isArray(p.hiddenTabs) ? p.hiddenTabs : [],
+            dayTitles: { ...d.dayTitles, ...(p.dayTitles || {}) }
+          };
+        }
+      } catch (e) {}
+      return getDefaultData();
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        document.getElementById("saveStatusText").innerHTML = `<i class="fa-solid fa-circle-check"></i> 已儲存 ${new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" })}`;
+      } catch (e) { showToast("儲存空間已滿"); }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.remove("hidden");
+      clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.add("hidden"), 2200);
+    }
+
+    window.copyText = (t, m) => navigator.clipboard?.writeText(t).then(() => showToast(m || "已複製"));
+    window.closeModal = id => { const el = document.getElementById(id); el.classList.add("hidden"); el.classList.remove("flex"); };
+    function openModal(id) { const el = document.getElementById(id); el.classList.remove("hidden"); el.classList.add("flex"); }
+
+    function enableHorizontalDragAndWheel(el) {
+      if (!el || el.dataset.dragBound === "1") return;
+      el.dataset.dragBound = "1";
+      el.addEventListener("wheel", (e) => {
+        if (el.scrollWidth <= el.clientWidth) return;
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { el.scrollLeft += e.deltaY; e.preventDefault(); }
+      }, { passive: false });
+      let isDown = false, startX = 0, scrollStart = 0, moved = false;
+      el.addEventListener("mousedown", (e) => { isDown = true; moved = false; startX = e.pageX - el.offsetLeft; scrollStart = el.scrollLeft; });
+      window.addEventListener("mouseup", () => { isDown = false; });
+      el.addEventListener("mouseleave", () => { isDown = false; });
+      el.addEventListener("mousemove", (e) => {
+        if (!isDown) return;
+        const x = e.pageX - el.offsetLeft, walk = (x - startX) * 1.4;
+        if (Math.abs(walk) > 4) moved = true;
+        el.scrollLeft = scrollStart - walk;
+      });
+      el.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    }
+
+    function bindEditable(id, setter) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.onblur = () => { setter(el.textContent.trim()); saveData(); };
+    }
+
+    function renderMetaAndFlightHotel() {
+      document.getElementById("appIconDisplay").textContent = appData.appMeta.icon;
+      document.getElementById("appTitleDisplay").textContent = appData.appMeta.title;
+      document.title = appData.appMeta.title;
+      document.getElementById("appSubtitleDisplay").textContent = appData.appMeta.subtitle;
+
+      const f = appData.flight;
+      ["badge","outDate","outDepTime","outDepPort","outArrTime","outArrPort","retDate","retDepTime","retDepPort","retArrTime","retArrPort"].forEach(k => {
+        const id = "fl" + k[0].toUpperCase() + k.slice(1);
+        const el = document.getElementById(k === "badge" ? "flightBadge" : id);
+        if (el) el.textContent = f[k];
+      });
+      document.getElementById("hotelName").textContent = appData.hotel.name;
+      document.getElementById("hotelAddr").textContent = appData.hotel.addr;
+      document.getElementById("hotelMapLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(appData.hotel.addr);
+      document.getElementById("flightNotesInput").value = appData.flightNotes || "";
+      document.getElementById("taxNotesInput").value = appData.taxNotes || "";
+      document.getElementById("rateInput").value = appData.exchangeRate || 0.204;
+
+      bindEditable("appIconDisplay", v => { appData.appMeta.icon = v || "❤️"; });
+      bindEditable("appTitleDisplay", v => { appData.appMeta.title = v || "2027大阪旅遊❤️"; document.title = appData.appMeta.title; });
+      bindEditable("appSubtitleDisplay", v => { appData.appMeta.subtitle = v; });
+      bindEditable("flightBadge", v => { appData.flight.badge = v; });
+      bindEditable("flOutDate", v => { appData.flight.outDate = v; });
+      bindEditable("flOutDepTime", v => { appData.flight.outDepTime = v; });
+      bindEditable("flOutDepPort", v => { appData.flight.outDepPort = v; });
+      bindEditable("flOutArrTime", v => { appData.flight.outArrTime = v; });
+      bindEditable("flOutArrPort", v => { appData.flight.outArrPort = v; });
+      bindEditable("flRetDate", v => { appData.flight.retDate = v; });
+      bindEditable("flRetDepTime", v => { appData.flight.retDepTime = v; });
+      bindEditable("flRetDepPort", v => { appData.flight.retDepPort = v; });
+      bindEditable("flRetArrTime", v => { appData.flight.retArrTime = v; });
+      bindEditable("flRetArrPort", v => { appData.flight.retArrPort = v; });
+      bindEditable("hotelName", v => { appData.hotel.name = v; });
+      bindEditable("hotelAddr", v => { appData.hotel.addr = v; document.getElementById("hotelMapLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(v); });
+      bindEditable("currentDaySubtitle", v => { appData.dayTitles[uiState.selectedDate] = v; });
+    }
+
+    function getTabDisplay(t) {
+      const ov = (appData.tabOverrides || {})[t.id] || {};
+      return { icon: ov.icon ?? t.icon, label: ov.label ?? t.label };
+    }
+    function getVisibleTabs() {
+      const hidden = new Set(appData.hiddenTabs || []);
+      const builtin = BUILTIN_TABS.filter(t => !hidden.has(t.id)).map(t => ({ id: t.id, ...getTabDisplay(t), isCustom: false }));
+      const customs = (appData.customFeatures || []).map(cf => ({ id: "custom-" + cf.id, icon: cf.icon || "🍵", label: cf.title, isCustom: true, customId: cf.id }));
+      return [...builtin, ...customs];
+    }
+    function renderNavBar() {
+      const nav = document.getElementById("navTabsBar"), tabs = getVisibleTabs();
+      if (!tabs.length) { appData.hiddenTabs = []; saveData(); return renderNavBar(); }
+      if (!tabs.some(t => t.id === uiState.activeTab)) uiState.activeTab = tabs[0].id;
+      nav.innerHTML = tabs.map(t => {
+        const active = t.id === uiState.activeTab;
+        const cls = active ? "bg-akacha text-white border-ink/15 shadow-sticker" : "bg-white/90 text-ink border-ink/10 hover:bg-paperDark";
+        const delBtn = t.isCustom
+          ? `<button type="button" onclick="event.stopPropagation(); delCustom('${t.customId}')" class="ml-0.5 text-[11px] opacity-75 hover:opacity-100"><i class="fa-solid fa-xmark"></i></button>`
+          : `<button type="button" onclick="event.stopPropagation(); hideBuiltinTab('${t.id}')" class="ml-0.5 text-[11px] opacity-60 hover:opacity-100"><i class="fa-solid fa-xmark"></i></button>`;
+        return `<button type="button" data-tab="${t.id}" class="nav-tab shrink-0 px-3 py-2 rounded-2xl font-cute font-bold text-sm border transition-all flex items-center gap-1.5 ${cls}"><span>${escapeHtml(t.icon)}</span><span>${escapeHtml(t.label)}</span>${delBtn}</button>`;
+      }).join("");
+      nav.querySelectorAll(".nav-tab").forEach(btn => { btn.onclick = () => switchTab(btn.dataset.tab); });
+    }
+    window.hideBuiltinTab = id => {
+      const vb = BUILTIN_TABS.filter(t => !(appData.hiddenTabs || []).includes(t.id));
+      if (vb.length <= 1 && !(appData.customFeatures || []).length) { showToast("至少要保留 1 個功能"); return; }
+      if (!appData.hiddenTabs.includes(id)) appData.hiddenTabs.push(id);
+      saveData(); renderNavBar(); switchTab(getVisibleTabs()[0]?.id || "flight"); showToast("已隱藏（可在「管理列表」還原）");
+    };
+    function renderNavManageModal() {
+      const hidden = new Set(appData.hiddenTabs || []);
+      const bHtml = BUILTIN_TABS.map(t => {
+        const d = getTabDisplay(t);
+        return `<div class="flex items-center gap-2 bg-cream rounded-2xl px-3 py-2 border border-ink/10"><input type="checkbox" ${!hidden.has(t.id) ? "checked" : ""} onchange="toggleBuiltinTab('${t.id}', this.checked)" class="w-4 h-4 accent-akacha shrink-0" /><input type="text" value="${escapeHtml(d.icon)}" maxlength="4" onchange="renameBuiltinTab('${t.id}','icon',this.value)" class="w-11 rounded-lg bg-white border px-1.5 py-1 text-center text-sm" /><input type="text" value="${escapeHtml(d.label)}" onchange="renameBuiltinTab('${t.id}','label',this.value)" class="flex-1 rounded-lg bg-white border px-2.5 py-1 text-sm font-bold" /></div>`;
+      }).join("");
+      const cHtml = (appData.customFeatures || []).map(cf => `<div class="flex items-center gap-2 bg-paperDark/60 rounded-2xl px-3 py-2 border border-ink/10"><span class="text-[11px] font-bold text-matcha shrink-0">自訂</span><input type="text" value="${escapeHtml(cf.icon)}" maxlength="4" onchange="renameCustomTab('${cf.id}','icon',this.value)" class="w-11 rounded-lg bg-white border px-1.5 py-1 text-center text-sm" /><input type="text" value="${escapeHtml(cf.title)}" onchange="renameCustomTab('${cf.id}','title',this.value)" class="flex-1 rounded-lg bg-white border px-2.5 py-1 text-sm font-bold" /><button onclick="delCustom('${cf.id}'); renderNavManageModal();" class="text-xs font-bold text-akacha px-1.5">刪</button></div>`).join("");
+      document.getElementById("navManageList").innerHTML = bHtml + cHtml;
+    }
+    window.renameBuiltinTab = (id, f, v) => { if (!appData.tabOverrides[id]) appData.tabOverrides[id] = {}; appData.tabOverrides[id][f] = v.trim() || BUILTIN_TABS.find(t => t.id === id)[f]; saveData(); renderNavBar(); };
+    window.renameCustomTab = (id, f, v) => { const cf = appData.customFeatures.find(x => x.id === id); if (cf) { cf[f] = v.trim() || cf[f]; saveData(); renderCustomFeatures(); } };
+    window.toggleBuiltinTab = (id, ch) => {
+      const h = new Set(appData.hiddenTabs || []);
+      if (ch) h.delete(id);
+      else { if (BUILTIN_TABS.filter(t => !h.has(t.id) && t.id !== id).length + (appData.customFeatures || []).length <= 0) { showToast("至少要保留 1 個功能"); renderNavManageModal(); return; } h.add(id); }
+      appData.hiddenTabs = Array.from(h); saveData(); renderNavBar(); switchTab(uiState.activeTab);
+    };
+    document.getElementById("openNavManageBtn").onclick = () => { renderNavManageModal(); openModal("navManageModal"); };
+    document.getElementById("restoreAllNavBtn").onclick = () => { appData.hiddenTabs = []; appData.tabOverrides = {}; saveData(); renderNavManageModal(); renderNavBar(); switchTab(uiState.activeTab); showToast("已還原預設功能列與名稱"); };
+    window.switchTab = tab => { uiState.activeTab = tab; document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden")); document.getElementById("tab-" + tab)?.classList.remove("hidden"); renderNavBar(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+    function computeOutfit(w) {
+      const high = Number(w.high ?? 10), low = Number(w.low ?? 3), offset = w.coldPref === "sensitive" ? -3 : w.coldPref === "hot" ? 3 : 0, effLow = low + offset;
+      const coat = effLow <= 2 ? "厚實防風羽絨外套" : effLow <= 7 ? "羽絨／羊毛大衣" : "防風夾克或薄大衣";
+      const inner = w.tripType === "mall" ? "透氣棉T／薄針織（室內暖氣強，避免厚毛衣悶熱）" : "發熱衣＋針織／大學T（洋蔥式穿法，進室內可脫外層）";
+      const tips = [];
+      if (w.condition === "rain") tips.push("帶折疊傘／防水鞋");
+      if (w.condition === "windy" || effLow <= 3) tips.push("圍巾＋手套＋暖暖包");
+      if (high - low >= 8) tips.push("日夜溫差大，務必留一件可收進包的外層");
+      if (w.tripType === "outdoor") tips.push("好走氣墊鞋＋護腳貼");
+      return { coat, inner, tips: tips.join("、") || "一般日常穿搭即可" };
+    }
+    function renderWeather() {
+      const d = uiState.selectedDate, w = appData.weatherByDate[d] || { ...DAY_META[d].weather };
+      document.getElementById("weatherHigh").value = w.high; document.getElementById("weatherLow").value = w.low;
+      document.getElementById("weatherCondition").value = w.condition; document.getElementById("weatherColdPref").value = w.coldPref || "normal"; document.getElementById("weatherTripType").value = w.tripType || "mixed";
+      const adv = computeOutfit(w);
+      document.getElementById("outfitAdviceBox").innerHTML = `<div><b>外套建議：</b>${escapeHtml(adv.coat)}（${w.low}°C～${w.high}°C）</div><div><b>內搭／暖氣對策：</b>${escapeHtml(adv.inner)}</div><div class="text-inkLight"><b>配件提醒：</b>${escapeHtml(adv.tips)}</div>`;
+    }
+    ["weatherHigh","weatherLow","weatherCondition","weatherColdPref","weatherTripType"].forEach(id => {
+      document.getElementById(id).onchange = () => {
+        appData.weatherByDate[uiState.selectedDate] = {
+          high: Number(document.getElementById("weatherHigh").value || 10), low: Number(document.getElementById("weatherLow").value || 3),
+          condition: document.getElementById("weatherCondition").value, coldPref: document.getElementById("weatherColdPref").value, tripType: document.getElementById("weatherTripType").value
+        };
+        saveData(); renderWeather();
+      };
+    });
+    document.getElementById("applyOsakaJanWeatherBtn").onclick = () => { appData.weatherByDate[uiState.selectedDate] = { ...DAY_META[uiState.selectedDate].weather }; saveData(); renderWeather(); showToast("已套用 1 月大阪預設"); };
+
+    function renderTimelineAndItinerary() {
+      const d = uiState.selectedDate, meta = DAY_META[d];
+      document.getElementById("dateTimeline").innerHTML = DATES.map(dt => `<button onclick="selectDate('${dt}')" class="shrink-0 px-3.5 py-2 rounded-2xl border text-center ${dt === d ? "bg-akacha text-white border-ink/20 shadow-sticker" : "bg-paper text-ink border-ink/10"}"><div class="font-cute font-black text-sm">${dt}</div><div class="text-[10px]">${DAY_META[dt].dayNum}</div></button>`).join("");
+      document.getElementById("currentDayTitle").textContent = `${meta.dayNum}（${d} 週${meta.week}）`;
+      document.getElementById("currentDaySubtitle").textContent = (appData.dayTitles && appData.dayTitles[d]) || meta.title;
+      const list = appData.itineraries.filter(i => i.date === d);
+      document.getElementById("itineraryList").innerHTML = list.map(i => `
+        <div class="bg-cream/95 rounded-3xl p-4 border border-ink/10 shadow-card space-y-2">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-akacha/15 text-akacha mb-1">${escapeHtml(i.time)}</span>
+              <h3 class="font-cute font-black text-base text-ink">${escapeHtml(i.title)}</h3>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button onclick="editItinerary('${i.id}')" class="text-xs font-bold text-indigoJp">編輯</button>
+              <button onclick="deleteItinerary('${i.id}')" class="text-xs font-bold text-akacha">刪除</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="route-pill"><i class="fa-solid fa-train-subway"></i>${escapeHtml(i.transport)}</span>
+            ${i.route ? `<span class="text-xs text-inkLight font-medium">${escapeHtml(i.route)}</span>` : ""}
+          </div>
+          ${i.note ? `<div class="text-xs text-ink/85 bg-paper rounded-2xl px-3 py-2 border border-ink/5">${escapeHtml(i.note)}</div>` : ""}
+        </div>
+      `).join("") || `<div class="bg-cream rounded-3xl p-6 text-center dashed-box text-inkLight text-sm">尚無行程</div>`;
+    }
+    window.selectDate = d => { uiState.selectedDate = d; renderTimelineAndItinerary(); renderWeather(); };
+
+    document.getElementById("openAddItineraryBtn").onclick = () => { document.getElementById("itineraryForm").reset(); document.getElementById("itEditId").value = ""; document.getElementById("itDate").value = uiState.selectedDate; openModal("itineraryModal"); };
+    window.editItinerary = id => {
+      const it = appData.itineraries.find(x => x.id === id); if (!it) return;
+      document.getElementById("itEditId").value = it.id; document.getElementById("itDate").value = it.date;
+      document.getElementById("itTime").value = it.time; document.getElementById("itTransport").value = it.transport;
+      document.getElementById("itRoute").value = it.route || ""; document.getElementById("itTitle").value = it.title;
+      document.getElementById("itNote").value = it.note || ""; openModal("itineraryModal");
+    };
+    window.deleteItinerary = id => { appData.itineraries = appData.itineraries.filter(x => x.id !== id); saveData(); renderTimelineAndItinerary(); };
+    document.getElementById("itineraryForm").onsubmit = e => {
+      e.preventDefault();
+      const id = document.getElementById("itEditId").value;
+      const payload = {
+        date: document.getElementById("itDate").value, time: document.getElementById("itTime").value.trim(),
+        transport: document.getElementById("itTransport").value.trim(), route: document.getElementById("itRoute").value.trim(),
+        title: document.getElementById("itTitle").value.trim(), note: document.getElementById("itNote").value.trim()
+      };
+      if (id) { const idx = appData.itineraries.findIndex(x => x.id === id); if (idx !== -1) appData.itineraries[idx] = { ...appData.itineraries[idx], ...payload }; }
+      else appData.itineraries.push({ id: uid(), ...payload });
+      saveData(); renderTimelineAndItinerary(); closeModal("itineraryModal");
+    };
+
+    function renderSteps() {
+      const goal = Number(appData.stepGoal || 12000); document.getElementById("stepGoalInput").value = goal; let total = 0;
+      document.getElementById("stepsList").innerHTML = DATES.map(d => {
+        const val = Number(appData.stepsByDate[d] || 0); total += val; const pct = Math.min(100, Math.round((val / goal) * 100));
+        return `<div class="rounded-2xl bg-paper p-3 border border-ink/10 space-y-1.5"><div class="flex items-center justify-between gap-2"><span class="font-cute font-bold text-sm">${DAY_META[d].dayNum}（${d}）</span><div class="flex items-center gap-1.5"><button onclick="addSteps('${d}', 1000)" class="px-2 py-0.5 rounded-lg bg-white border text-xs font-bold">+1k</button><input type="number" value="${val}" onchange="setSteps('${d}', this.value)" class="w-24 rounded-lg bg-white border px-2 py-1 text-xs font-bold text-right" /><span class="text-xs text-inkLight">步</span></div></div><div class="w-full h-2 bg-paperDark rounded-full overflow-hidden"><div class="h-full bg-matcha" style="width:${pct}%"></div></div></div>`;
+      }).join("");
+      document.getElementById("stepsTotal").textContent = total.toLocaleString();
+      document.getElementById("stepsAvg").textContent = Math.round(total / DATES.length).toLocaleString();
+      document.getElementById("stepsKm").textContent = ((total * 0.72) / 1000).toFixed(1) + " km";
+    }
+    window.setSteps = (d, v) => { appData.stepsByDate[d] = Math.max(0, Number(v || 0)); saveData(); renderSteps(); };
+    window.addSteps = (d, delta) => { appData.stepsByDate[d] = Math.max(0, Number(appData.stepsByDate[d] || 0) + delta); saveData(); renderSteps(); };
+    document.getElementById("stepGoalInput").onchange = e => { appData.stepGoal = Math.max(1000, Number(e.target.value || 12000)); saveData(); renderSteps(); };
+
+    function renderTaxCalc() {
+      const gross = Math.max(0, Number(document.getElementById("taxInputJpy").value || 0));
+      const rate = Math.max(1, Number(document.getElementById("taxRateInput").value || 10)) / 100;
+      const base = Math.round(gross / (1 + rate));
+      document.getElementById("taxBaseJpy").textContent = "¥ " + base.toLocaleString();
+      document.getElementById("taxRefundJpy").textContent = "¥ " + Math.max(0, gross - base).toLocaleString();
+    }
+    document.getElementById("taxInputJpy").oninput = renderTaxCalc; document.getElementById("taxRateInput").oninput = renderTaxCalc;
+    document.getElementById("taxNotesInput").oninput = e => { appData.taxNotes = e.target.value; saveData(); };
+
+    function renderPacking() {
+      const total = appData.packing.length, done = appData.packing.filter(p => p.checked).length, pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("packingPercent").textContent = pct + "%"; document.getElementById("packingProgressBar").style.width = pct + "%"; document.getElementById("packingCountText").textContent = `已勾選 ${done} / ${total} 項`;
+      const groups = {}; appData.packing.forEach(p => { (groups[p.category] = groups[p.category] || []).push(p); });
+      document.getElementById("packingList").innerHTML = Object.entries(groups).map(([cat, items]) => `<div class="rounded-2xl bg-paper p-3 border border-ink/10 space-y-1.5"><div class="font-cute font-bold text-xs text-indigoJp">${escapeHtml(cat)}</div>${items.map(it => `<div class="flex items-center gap-2"><input type="checkbox" ${it.checked ? "checked" : ""} onchange="togglePack('${it.id}', this.checked)" class="w-4 h-4 accent-matcha" /><input type="text" value="${escapeHtml(it.name)}" onchange="editPack('${it.id}', this.value)" class="flex-1 bg-transparent text-sm focus:bg-white rounded px-1 ${it.checked ? "line-through text-inkLight" : ""}" /><button onclick="delPack('${it.id}')" class="text-xs text-akacha">刪除</button></div>`).join("")}</div>`).join("");
+    }
+    window.togglePack = (id, ch) => { const p = appData.packing.find(x => x.id === id); if (p) { p.checked = ch; saveData(); renderPacking(); } };
+    window.editPack = (id, val) => { const p = appData.packing.find(x => x.id === id); if (p && val.trim()) { p.name = val.trim(); saveData(); } };
+    window.delPack = id => { appData.packing = appData.packing.filter(x => x.id !== id); saveData(); renderPacking(); };
+    document.getElementById("packingForm").onsubmit = e => { e.preventDefault(); appData.packing.push({ id: uid(), category: document.getElementById("packCategory").value.trim() || "其他", name: document.getElementById("packItemInput").value.trim(), checked: false }); document.getElementById("packItemInput").value = ""; saveData(); renderPacking(); };
+
+    function renderFoods() {
+      document.getElementById("foodProgressText").textContent = `已吃 ${appData.foods.filter(f => f.eaten).length} / ${appData.foods.length} 家`;
+      document.getElementById("foodList").innerHTML = appData.foods.map(f => `<div class="bg-cream/95 rounded-3xl p-4 border border-ink/10 shadow-card flex items-center justify-between gap-2"><div><button onclick="toggleFood('${f.id}')" class="px-2.5 py-0.5 rounded-full text-xs font-bold mr-1 ${f.eaten ? "bg-matcha text-white" : "bg-mustard/30"}">${f.eaten ? "✅ 已吃" : "😋 想吃"}</button><span class="font-cute font-bold">${escapeHtml(f.name)}</span><div class="text-xs text-inkLight mt-1">${escapeHtml(f.date)} ${escapeHtml(f.area || "")} ${escapeHtml(f.note || "")}</div></div><div class="flex gap-2"><button onclick="editFood('${f.id}')" class="text-xs font-bold text-indigoJp">編輯</button><button onclick="delFood('${f.id}')" class="text-xs font-bold text-akacha">刪除</button></div></div>`).join("");
+    }
+    window.toggleFood = id => { const f = appData.foods.find(x => x.id === id); if (f) { f.eaten = !f.eaten; saveData(); renderFoods(); } };
+    window.editFood = id => { const f = appData.foods.find(x => x.id === id); if (!f) return; document.getElementById("foodEditId").value = f.id; document.getElementById("foodName").value = f.name; document.getElementById("foodDate").value = f.date; document.getElementById("foodArea").value = f.area || ""; document.getElementById("foodNote").value = f.note || ""; openModal("foodModal"); };
+    window.delFood = id => { appData.foods = appData.foods.filter(x => x.id !== id); saveData(); renderFoods(); };
+    document.getElementById("openAddFoodBtn").onclick = () => { document.getElementById("foodForm").reset(); document.getElementById("foodEditId").value = ""; openModal("foodModal"); };
+    document.getElementById("foodForm").onsubmit = e => { e.preventDefault(); const id = document.getElementById("foodEditId").value, payload = { name: document.getElementById("foodName").value.trim(), date: document.getElementById("foodDate").value, area: document.getElementById("foodArea").value.trim(), note: document.getElementById("foodNote").value.trim(), eaten: false }; if (id) { const i = appData.foods.findIndex(x => x.id === id); if (i !== -1) appData.foods[i] = { ...appData.foods[i], ...payload }; } else appData.foods.unshift({ id: uid(), ...payload }); saveData(); renderFoods(); closeModal("foodModal"); };
+
+    function renderExpenses() {
+      let jpy = 0, twd = 0; const rate = Number(appData.exchangeRate || 0.204);
+      appData.expenses.forEach(e => e.currency === "JPY" ? jpy += Number(e.amount || 0) : twd += Number(e.amount || 0));
+      document.getElementById("expenseTotals").textContent = `總計：¥ ${jpy.toLocaleString()} + NT$ ${twd.toLocaleString()}（約合 NT$ ${Math.round(jpy * rate + twd).toLocaleString()}）`;
+      document.getElementById("expenseList").innerHTML = appData.expenses.map(e => `<div class="flex items-center justify-between gap-2 bg-paper rounded-2xl px-3 py-2 text-sm"><span class="text-xs font-bold text-inkLight shrink-0">[${escapeHtml(e.date)}]</span><input type="text" value="${escapeHtml(e.item)}" onchange="editExpItem('${e.id}', this.value)" class="flex-1 bg-transparent focus:bg-white rounded px-1 min-w-0" /><input type="number" value="${Number(e.amount)}" onchange="editExpAmt('${e.id}', this.value)" class="w-20 bg-white border border-ink/15 rounded px-1.5 py-0.5 text-right text-xs font-bold" /><span class="text-xs font-bold">${e.currency === "JPY" ? "¥" : "NT$"}</span><button onclick="delExp('${e.id}')" class="text-xs text-akacha shrink-0">刪</button></div>`).join("");
+    }
+    window.editExpItem = (id, v) => { const e = appData.expenses.find(x => x.id === id); if (e && v.trim()) { e.item = v.trim(); saveData(); } };
+    window.editExpAmt = (id, v) => { const e = appData.expenses.find(x => x.id === id); if (e) { e.amount = Number(v || 0); saveData(); renderExpenses(); } };
+    window.delExp = id => { appData.expenses = appData.expenses.filter(x => x.id !== id); saveData(); renderExpenses(); };
+    document.getElementById("rateInput").onchange = e => { appData.exchangeRate = Number(e.target.value || 0.204); saveData(); renderExpenses(); };
+    document.getElementById("expenseForm").onsubmit = e => { e.preventDefault(); appData.expenses.unshift({ id: uid(), date: document.getElementById("expDate").value, item: document.getElementById("expItem").value.trim(), amount: Number(document.getElementById("expAmount").value || 0), currency: document.getElementById("expCurrency").value }); e.target.reset(); saveData(); renderExpenses(); };
+
+    function renderCheckins() {
+      document.getElementById("checkinGrid").innerHTML = appData.checkins.map(c => `<div class="polaroid"><div class="h-40 rounded-xl bg-paperDark flex items-center justify-center overflow-hidden mb-2">${c.photo ? `<img src="${c.photo}" class="w-full h-full object-cover" />` : "📸"}</div><input type="text" value="${escapeHtml(c.title)}" onchange="editCk('${c.id}','title',this.value)" class="w-full font-cute font-bold bg-transparent focus:bg-white rounded px-1" /><input type="text" value="${escapeHtml(c.note || "")}" placeholder="備註..." onchange="editCk('${c.id}','note',this.value)" class="w-full text-xs text-inkLight bg-transparent focus:bg-white rounded px-1 mt-0.5" /><div class="flex justify-between mt-2"><button onclick="toggleCk('${c.id}')" class="px-2.5 py-0.5 rounded-full text-xs font-bold ${c.checkedIn ? "bg-matcha text-white" : "bg-mustard/30"}">${c.checkedIn ? "✅ 已打卡" : "📍 想去"}</button><button onclick="delCk('${c.id}')" class="text-xs text-akacha">刪除</button></div></div>`).join("");
+    }
+    window.editCk = (id, f, v) => { const c = appData.checkins.find(x => x.id === id); if (c) { c[f] = v; saveData(); } };
+    window.toggleCk = id => { const c = appData.checkins.find(x => x.id === id); if (c) { c.checkedIn = !c.checkedIn; saveData(); renderCheckins(); } };
+    window.delCk = id => { appData.checkins = appData.checkins.filter(x => x.id !== id); saveData(); renderCheckins(); };
+    document.getElementById("openAddCheckinBtn").onclick = () => { document.getElementById("checkinForm").reset(); uiState.tempPhoto = ""; openModal("checkinModal"); };
+    document.getElementById("ckPhotoInput").onchange = e => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = ev => uiState.tempPhoto = ev.target.result; r.readAsDataURL(f); };
+    document.getElementById("checkinForm").onsubmit = e => { e.preventDefault(); appData.checkins.unshift({ id: uid(), title: document.getElementById("ckTitle").value.trim(), note: document.getElementById("ckNote").value.trim(), photo: uiState.tempPhoto, checkedIn: false }); saveData(); renderCheckins(); closeModal("checkinModal"); };
+
+    function renderCustomFeatures() {
+      document.getElementById("customPanelsContainer").innerHTML = appData.customFeatures.map(cf => `<section id="tab-custom-${cf.id}" class="tab-panel hidden space-y-3"><div class="washi-tape bg-cream/95 rounded-3xl p-5 border border-ink/10 shadow-card space-y-3"><div class="flex items-center gap-2 justify-between"><div class="flex items-center gap-2 flex-1"><input type="text" value="${escapeHtml(cf.icon)}" maxlength="4" onchange="renameCustomTab('${cf.id}','icon',this.value)" class="w-12 rounded-xl bg-paper border px-2 py-1 text-center text-lg" /><input type="text" value="${escapeHtml(cf.title)}" onchange="renameCustomTab('${cf.id}','title',this.value)" class="flex-1 rounded-xl bg-paper border px-3 py-1 font-cute font-black text-lg" /></div><button onclick="delCustom('${cf.id}')" class="text-xs font-bold text-akacha shrink-0">刪除功能</button></div><textarea onchange="updCustomDesc('${cf.id}', this.value)" rows="2" class="w-full rounded-xl bg-paper border p-2.5 text-sm">${escapeHtml(cf.desc || "")}</textarea><form onsubmit="addCustomItem(event,'${cf.id}')" class="flex gap-2"><input required placeholder="新增項目..." class="flex-1 rounded-xl bg-white border px-3 py-2 text-sm" /><button class="px-4 py-2 rounded-xl bg-matcha text-white text-sm font-bold">新增</button></form><div class="space-y-1.5">${(cf.items || []).map(it => `<div class="flex items-center gap-2 bg-paper rounded-xl px-3 py-2"><input type="checkbox" ${it.done ? "checked" : ""} onchange="togCustomItem('${cf.id}','${it.id}',this.checked)" class="accent-matcha" /><input type="text" value="${escapeHtml(it.text)}" onchange="editCustomItem('${cf.id}','${it.id}',this.value)" class="flex-1 bg-transparent text-sm focus:bg-white rounded px-1 ${it.done ? "line-through text-inkLight" : ""}" /><button onclick="delCustomItem('${cf.id}','${it.id}')" class="text-xs text-akacha">刪除</button></div>`).join("")}</div></div></section>`).join("");
+      renderNavBar();
+    }
+    document.getElementById("openCustomFeatureBtn").onclick = () => { document.getElementById("customFeatureForm").reset(); document.getElementById("cfIcon").value = "🍵"; openModal("customFeatureModal"); };
+    document.getElementById("customFeatureForm").onsubmit = e => { e.preventDefault(); const cf = { id: uid(), icon: document.getElementById("cfIcon").value.trim() || "🍵", title: document.getElementById("cfTitle").value.trim(), desc: document.getElementById("cfDesc").value.trim(), items: [] }; appData.customFeatures.push(cf); saveData(); renderCustomFeatures(); closeModal("customFeatureModal"); switchTab("custom-" + cf.id); };
+    window.updCustomDesc = (id, v) => { const cf = appData.customFeatures.find(x => x.id === id); if (cf) { cf.desc = v; saveData(); } };
+    window.addCustomItem = (e, id) => { e.preventDefault(); const inp = e.target.querySelector("input"); const cf = appData.customFeatures.find(x => x.id === id); if (!cf || !inp.value.trim()) return; cf.items.push({ id: uid(), text: inp.value.trim(), done: false }); saveData(); renderCustomFeatures(); switchTab("custom-" + id); };
+    window.editCustomItem = (cfId, itId, v) => { const it = appData.customFeatures.find(x => x.id === cfId)?.items?.find(y => y.id === itId); if (it && v.trim()) { it.text = v.trim(); saveData(); } };
+    window.togCustomItem = (cfId, itId, ch) => { const it = appData.customFeatures.find(x => x.id === cfId)?.items?.find(y => y.id === itId); if (it) { it.done = ch; saveData(); renderCustomFeatures(); switchTab("custom-" + cfId); } };
+    window.delCustomItem = (cfId, itId) => { const cf = appData.customFeatures.find(x => x.id === cfId); if (cf) { cf.items = cf.items.filter(y => y.id !== itId); saveData(); renderCustomFeatures(); switchTab("custom-" + cfId); } };
+    window.delCustom = id => { appData.customFeatures = appData.customFeatures.filter(x => x.id !== id); saveData(); renderCustomFeatures(); switchTab(getVisibleTabs()[0]?.id || "flight"); };
+
+    document.getElementById("flightNotesInput").oninput = e => { appData.flightNotes = e.target.value; saveData(); };
+    document.getElementById("openSyncModalBtn").onclick = () => openModal("syncModal");
+    document.getElementById("generateSyncCodeBtn").onclick = () => copyText(btoa(unescape(encodeURIComponent(JSON.stringify(appData)))), "已複製同步碼！");
+    document.getElementById("importSyncCodeBtn").onclick = () => { try { const raw = document.getElementById("syncCodeInput").value.trim(); appData = { ...getDefaultData(), ...JSON.parse(raw.startsWith("{") ? raw : decodeURIComponent(escape(atob(raw)))) }; saveData(); renderAll(); closeModal("syncModal"); showToast("已匯入"); } catch (e) { showToast("同步碼錯誤"); } };
+    document.getElementById("resetDefaultBtn").onclick = () => { appData = getDefaultData(); saveData(); renderAll(); closeModal("syncModal"); showToast("已重設"); };
+
+    function renderAll() {
+      renderMetaAndFlightHotel(); renderCustomFeatures(); renderTimelineAndItinerary(); renderWeather();
+      renderSteps(); renderTaxCalc(); renderPacking(); renderFoods(); renderExpenses(); renderCheckins();
+      switchTab(uiState.activeTab);
+      enableHorizontalDragAndWheel(document.getElementById("navTabsBar"));
+      enableHorizontalDragAndWheel(document.getElementById("dateTimeline"));
+    }
+    renderAll();
+  </script>
+</body>
+</html>
