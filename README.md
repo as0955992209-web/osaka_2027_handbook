@@ -1,0 +1,1 @@
+# osaka_2027_handbook
